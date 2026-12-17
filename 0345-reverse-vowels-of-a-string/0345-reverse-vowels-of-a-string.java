@@ -1,25 +1,27 @@
 class Solution {
-    public String reverseVowels(String s) {
+    private boolean isVowel(char c){
         List<Character> vowels = List.of('a', 'e', 'i', 'o', 'u');
-        List<Character> identifiedVowels = new ArrayList<>();
-        for(char c : s.toCharArray()) {
-            if(vowels.contains(Character.toLowerCase(c))){
-                identifiedVowels.add(c);
-            }
-        }
+        return vowels.contains(Character.toLowerCase(c));
+    }
+    
+    public String reverseVowels(String s) {
 
-        Collections.reverse(identifiedVowels);
-
+        int rightIndex = s.length() - 1;
         StringBuilder result = new StringBuilder(s);
-        int replacedIndex = 0;
-        for(int i = 0; i < result.length(); i++) {
-            char character = result.charAt(i);
-            if(vowels.contains(Character.toLowerCase(character))) {
-                result.setCharAt(i, identifiedVowels.get(replacedIndex));
-                replacedIndex++;
-            }
-        }
+        for(int i = 0; i < s.length(); i++){
 
+          if(isVowel(s.charAt(i))){
+            System.out.println("Is vowel::" + s.charAt(i));
+            while (!isVowel(s.charAt(rightIndex))){
+                rightIndex --;
+            }
+            result.setCharAt(i, s.charAt(rightIndex));
+            rightIndex --;
+          } else {
+            result.setCharAt(i, s.charAt(i));
+          }
+        }
+        System.out.print(result);
         return result.toString();
     }
 }
